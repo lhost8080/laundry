@@ -7,8 +7,11 @@
     {
       "class_name": "XLaundryContainer",
       "scheduling_policy": "durable_object",
-      "image": "./Dockerfile",
-      "max_instances": 1
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
     }
   ],
   "durable_objects": {
