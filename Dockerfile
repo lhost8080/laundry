@@ -26,13 +26,14 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . /var/www/html
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
+RUN composer install --no-dev --optimize-autoloader --no-interaction
+
+RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs bootstrap/cache \
     && cp .env.example .env \
     && php artisan key:generate --force \
     && touch database/database.sqlite \
     && php artisan migrate --seed --force \
-    && php artisan storage:link --force \
-    && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
+    && php artisan storage:link \
     && chown -R www-data:www-data storage bootstrap/cache database .env \
     && sed -i 's/\r$//' cloudflare/entrypoint.sh \
     && chmod +x cloudflare/entrypoint.sh
